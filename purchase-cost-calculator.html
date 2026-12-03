@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>One-Time Purchase Cost Calculator | EON</title>
+  <meta name="description" content="Calculate the daily, monthly, and yearly cost of a one-time purchase from its price and purchase date. Free in your browser." />
+  <link rel="canonical" href="https://eatlei.github.io/eon-site/purchase-cost-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="One-Time Purchase Cost Calculator | EON" />
+  <meta property="og:description" content="Calculate the daily, monthly, and yearly cost of a one-time purchase from its price and purchase date. Free in your browser." />
+  <meta property="og:url" content="https://eatlei.github.io/eon-site/purchase-cost-calculator.html" />
+  <script src="calculator.js" defer></script>
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("eon-lang"); } catch (e) {}
+      if (l !== "zh" && l !== "en") l = (navigator.language || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+      var h = document.documentElement;
+      h.setAttribute("data-lang", l);
+      h.setAttribute("lang", l === "zh" ? "zh-Hans" : "en");
+      h.dataset.titleEn = "One-Time Purchase Cost Calculator | EON";
+      h.dataset.titleZh = "买断成本计算器 | EON";
+      document.title = l === "zh" ? h.dataset.titleZh : h.dataset.titleEn;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="doc-page calculator-page">
+  <!-- Night sky + a moon that slowly walks through its phases (drawn in main.js). -->
+  <div class="bg" aria-hidden="true">
+    <canvas class="sky" data-moon="corner"></canvas>
+    <div class="bg-grain"></div>
+  </div>
+
+  <div class="page">
+    <header class="header">
+      <a class="logo" href="index.html" aria-label="EON">
+        <img src="assets/logo.webp" alt="" width="52" height="52" />
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+        <a class="nav-link is-active" aria-current="page" href="purchase-cost-calculator.html"><span class="en">Calculator</span><span class="zh">买断计算器</span></a>
+        <a class="nav-link" href="changelog.html"><span class="en">Changelog</span><span class="zh">更新日志</span></a>
+        <a class="nav-link" href="privacy.html"><span class="en">Privacy</span><span class="zh">隐私</span></a>
+        <a class="nav-link" href="contact.html"><span class="en">Contact</span><span class="zh">联系</span></a>
+      </nav>
+
+      <div class="lang" role="group" aria-label="Language / 语言">
+        <button type="button" data-l="zh" lang="zh-Hans">中</button>
+        <button type="button" data-l="en" lang="en">EN</button>
+      </div>
+
+      <a class="sign-in" href="https://apps.apple.com/app/id6771706897" data-href-en="https://apps.apple.com/app/id6771706897" data-href-zh="https://apps.apple.com/cn/app/id6771706897" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> <span class="en">Download</span><span class="zh">下载</span></a>
+
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <div class="menu-overlay" hidden></div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
+      <a class="mobile-link" href="index.html" style="--i: 0"><span class="en">Home</span><span class="zh">首页</span></a>
+      <a class="mobile-link is-active" aria-current="page" href="purchase-cost-calculator.html" style="--i: 1"><span class="en">Calculator</span><span class="zh">买断计算器</span></a>
+      <a class="mobile-link" href="changelog.html" style="--i: 2"><span class="en">Changelog</span><span class="zh">更新日志</span></a>
+      <a class="mobile-link" href="privacy.html" style="--i: 3"><span class="en">Privacy</span><span class="zh">隐私</span></a>
+      <a class="mobile-link" href="contact.html" style="--i: 4"><span class="en">Contact</span><span class="zh">联系</span></a>
+      <a class="mobile-sign-in" href="https://apps.apple.com/app/id6771706897" data-href-en="https://apps.apple.com/app/id6771706897" data-href-zh="https://apps.apple.com/cn/app/id6771706897" target="_blank" rel="noopener" style="--i: 5"><i class="fa-brands fa-apple" aria-hidden="true"></i> <span class="en">Download on the App Store</span><span class="zh">在 App Store 下载</span></a>
+    </nav>
+
+    <main class="calculator-main">
+      <div class="calculator-intro">
+        <h1><span class="en">One-time purchase cost calculator</span><span class="zh">买断成本计算器</span></h1>
+        <p><span class="en">See what a purchase has cost per day, month, and year since you bought it.</span><span class="zh">输入买断价格和购买日期，看看用到今天，平均每天、每月、每年花了多少。</span></p>
+      </div>
+
+      <div class="calculator-panel">
+        <form id="purchase-calculator" class="calculator-form" autocomplete="off" novalidate>
+          <div class="calculator-price-row">
+            <div class="calculator-field">
+              <label for="purchase-price"><span class="en">Purchase price</span><span class="zh">买断价格</span></label>
+              <input id="purchase-price" type="number" inputmode="decimal" min="0" step="any" placeholder="120" aria-errormessage="calculator-message" />
+            </div>
+            <div class="calculator-field">
+              <label for="purchase-currency"><span class="en">Currency</span><span class="zh">币种</span></label>
+              <select id="purchase-currency">
+                  <option value="USD">USD</option>
+                  <option value="CNY">CNY</option>
+                  <option value="EUR">EUR</option>
+                  <option value="JPY">JPY</option>
+                  <option value="KRW">KRW</option>
+                  <option value="GBP">GBP</option>
+                  <option value="HKD">HKD</option>
+                  <option value="TWD">TWD</option>
+                  <option value="CAD">CAD</option>
+                  <option value="AUD">AUD</option>
+                  <option value="SGD">SGD</option>
+                  <option value="CHF">CHF</option>
+              </select>
+            </div>
+          </div>
+          <div class="calculator-field">
+            <label for="purchase-date"><span class="en">Purchase date</span><span class="zh">购买日期</span></label>
+            <input id="purchase-date" type="date" aria-errormessage="calculator-message" />
+          </div>
+          <p id="calculator-message" class="calculator-message" role="status" hidden></p>
+          <button class="calculator-example" id="calculator-example" type="button"><span class="en">Try an example</span><span class="zh">试一个例子</span></button>
+        </form>
+
+        <section class="calculator-results" aria-labelledby="calculator-results-title">
+          <div class="calculator-results-header">
+            <h2 id="calculator-results-title"><span class="en">Average cost</span><span class="zh">折算成本</span></h2>
+            <p id="calculator-days" hidden></p>
+          </div>
+          <dl class="calculator-costs" aria-live="polite" aria-atomic="true">
+            <div class="calculator-daily">
+              <dt><span class="en">Per day</span><span class="zh">日均</span></dt>
+              <dd id="cost-per-day">—</dd>
+            </div>
+            <div>
+              <dt><span class="en">Per month</span><span class="zh">月均</span></dt>
+              <dd id="cost-per-month">—</dd>
+            </div>
+            <div>
+              <dt><span class="en">Per year</span><span class="zh">年均</span></dt>
+              <dd id="cost-per-year">—</dd>
+            </div>
+          </dl>
+          <a class="cta calculator-download" href="https://apps.apple.com/app/id6771706897" data-href-en="https://apps.apple.com/app/id6771706897" data-href-zh="https://apps.apple.com/cn/app/id6771706897" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> <span class="en">Download EON on the App Store</span><span class="zh">在 App Store 下载 EON</span></a>
+        </section>
+      </div>
+      <noscript><p class="calculator-note"><span class="en">Enable JavaScript to use the calculator.</span><span class="zh">请启用 JavaScript 以使用计算器。</span></p></noscript>
+
+      <section class="calculator-note" aria-labelledby="calculator-note-title">
+        <h2 id="calculator-note-title"><span class="en">How it’s calculated</span><span class="zh">计算方法</span></h2>
+        <p><span class="en">The purchase day counts as day one. The price is divided by the days you’ve owned it, using 30.4375 days per month and 365.25 days per year. A purchase held for less than a month or year uses one month or year for that average.</span><span class="zh">购买当天算第 1 天。价格按持有天数折算，每月按 30.4375 天、每年按 365.25 天。不满一个月或一年时，月均和年均分别按一个月和一年计算。</span></p>
+        <p><span class="en">The calculation runs in your browser and uses your selected currency.</span><span class="zh">计算在浏览器本地完成，结果以你选择的币种显示。</span></p>
+      </section>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="doc-footer-links">
+        <a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+        <a href="purchase-cost-calculator.html"><span class="en">Calculator</span><span class="zh">买断计算器</span></a>
+        <a href="changelog.html"><span class="en">Changelog</span><span class="zh">更新日志</span></a>
+        <a href="privacy.html"><span class="en">Privacy</span><span class="zh">隐私政策</span></a>
+        <a href="terms.html"><span class="en">Terms</span><span class="zh">使用条款</span></a>
+        <a href="contact.html"><span class="en">Contact</span><span class="zh">联系</span></a>
+      </div>
+      <p>© 2026 EON · <a href="mailto:hi@thisleon.com">hi@thisleon.com</a></p>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

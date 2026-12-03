@@ -1,4 +1,5 @@
 import re
+from html import escape
 from pathlib import Path
 
 # Generates every page of the EON site. The document bodies (changelog / privacy /
@@ -10,6 +11,8 @@ SRC = OUT
 
 APP_EN = "https://apps.apple.com/app/id6771706897"
 APP_ZH = "https://apps.apple.com/cn/app/id6771706897"
+SITE_URL = "https://eatlei.github.io/eon-site/"
+SITE_DESCRIPTION = "EON tracks your subscriptions, reminds you before renewals and shows where your money goes. Free, private, on iPhone, iPad and Mac."
 
 HEAD = """<!DOCTYPE html>
 <html lang="en" data-lang="en">
@@ -17,7 +20,7 @@ HEAD = """<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title_en}</title>
-  <meta name="description" content="EON tracks your subscriptions, reminds you before renewals and shows where your money goes. Free, private, on iPhone, iPad and Mac." />
+  <meta name="description" content="{description}" />{page_metadata}
   <script>
     (function () {{
       var l;
@@ -50,6 +53,7 @@ HEAD = """<!DOCTYPE html>
 
 NAV = [
     ("home", "index.html", "Home", "首页"),
+    ("calculator", "purchase-cost-calculator.html", "Calculator", "买断计算器"),
     ("changelog", "changelog.html", "Changelog", "更新日志"),
     ("privacy", "privacy.html", "Privacy", "隐私"),
     ("contact", "contact.html", "Contact", "联系"),
@@ -75,6 +79,7 @@ def header(active):
         a = ' is-active" aria-current="page' if key == active else ""
         mlinks.append(f'      <a class="mobile-link{a}" href="{href}" style="--i: {i}">{bi(en, zh)}</a>')
     apple = '<i class="fa-brands fa-apple" aria-hidden="true"></i>'
+    download_order = f' style="--i: {len(NAV)}"'
     return f"""
   <div class="page">
     <header class="header">
@@ -101,7 +106,7 @@ def header(active):
     <div class="menu-overlay" hidden></div>
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
 {chr(10).join(mlinks)}
-      {app_link("mobile-sign-in", apple + " " + bi("Download on the App Store", "在 App Store 下载"), ' style="--i: 4"')}
+      {app_link("mobile-sign-in", apple + " " + bi("Download on the App Store", "在 App Store 下载"), download_order)}
     </nav>
 """
 
@@ -118,6 +123,7 @@ def doc_footer():
     <footer class="doc-footer">
       <div class="doc-footer-links">
         <a href="index.html">{bi("Home", "首页")}</a>
+        <a href="purchase-cost-calculator.html">{bi("Calculator", "买断计算器")}</a>
         <a href="changelog.html">{bi("Changelog", "更新日志")}</a>
         <a href="privacy.html">{bi("Privacy", "隐私政策")}</a>
         <a href="terms.html">{bi("Terms", "使用条款")}</a>
@@ -133,9 +139,10 @@ def js(s):
     return '"' + s.replace('"', '\\"') + '"'
 
 
-def head(title_en, title_zh, body_class, moon):
+def head(title_en, title_zh, body_class, moon, description=SITE_DESCRIPTION, page_metadata=""):
     return HEAD.format(title_en=title_en, title_en_js=js(title_en), title_zh_js=js(title_zh),
-                       body_class=body_class, moon=moon)
+                       body_class=body_class, moon=moon, description=escape(description, quote=True),
+                       page_metadata=page_metadata)
 
 
 # ---------- Home ----------
@@ -249,8 +256,90 @@ def contact_page():
     return head("EON — Contact", "EON —— 联系我", "doc-page", "corner") + header("contact") + body + FOOT_SCRIPT
 
 
+def calculator_page():
+    title_en = "One-Time Purchase Cost Calculator | EON"
+    title_zh = "买断成本计算器 | EON"
+    description = "Calculate the daily, monthly, and yearly cost of a one-time purchase from its price and purchase date. Free in your browser."
+    url = SITE_URL + "purchase-cost-calculator.html"
+    page_metadata = f'''
+  <link rel="canonical" href="{url}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{title_en}" />
+  <meta property="og:description" content="{description}" />
+  <meta property="og:url" content="{url}" />
+  <script src="calculator.js" defer></script>'''
+    currencies = ("USD", "CNY", "EUR", "JPY", "KRW", "GBP", "HKD", "TWD", "CAD", "AUD", "SGD", "CHF")
+    options = "\n".join(f'                  <option value="{code}">{code}</option>' for code in currencies)
+    apple = '<i class="fa-brands fa-apple" aria-hidden="true"></i>'
+    body = f"""
+    <main class="calculator-main">
+      <div class="calculator-intro">
+        <h1>{bi("One-time purchase cost calculator", "买断成本计算器")}</h1>
+        <p>{bi("See what a purchase has cost per day, month, and year since you bought it.",
+               "输入买断价格和购买日期，看看用到今天，平均每天、每月、每年花了多少。")}</p>
+      </div>
+
+      <div class="calculator-panel">
+        <form id="purchase-calculator" class="calculator-form" autocomplete="off" novalidate>
+          <div class="calculator-price-row">
+            <div class="calculator-field">
+              <label for="purchase-price">{bi("Purchase price", "买断价格")}</label>
+              <input id="purchase-price" type="number" inputmode="decimal" min="0" step="any" placeholder="120" aria-errormessage="calculator-message" />
+            </div>
+            <div class="calculator-field">
+              <label for="purchase-currency">{bi("Currency", "币种")}</label>
+              <select id="purchase-currency">
+{options}
+              </select>
+            </div>
+          </div>
+          <div class="calculator-field">
+            <label for="purchase-date">{bi("Purchase date", "购买日期")}</label>
+            <input id="purchase-date" type="date" aria-errormessage="calculator-message" />
+          </div>
+          <p id="calculator-message" class="calculator-message" role="status" hidden></p>
+          <button class="calculator-example" id="calculator-example" type="button">{bi("Try an example", "试一个例子")}</button>
+        </form>
+
+        <section class="calculator-results" aria-labelledby="calculator-results-title">
+          <div class="calculator-results-header">
+            <h2 id="calculator-results-title">{bi("Average cost", "折算成本")}</h2>
+            <p id="calculator-days" hidden></p>
+          </div>
+          <dl class="calculator-costs" aria-live="polite" aria-atomic="true">
+            <div class="calculator-daily">
+              <dt>{bi("Per day", "日均")}</dt>
+              <dd id="cost-per-day">—</dd>
+            </div>
+            <div>
+              <dt>{bi("Per month", "月均")}</dt>
+              <dd id="cost-per-month">—</dd>
+            </div>
+            <div>
+              <dt>{bi("Per year", "年均")}</dt>
+              <dd id="cost-per-year">—</dd>
+            </div>
+          </dl>
+          {app_link("cta calculator-download", apple + " " + bi("Download EON on the App Store", "在 App Store 下载 EON"))}
+        </section>
+      </div>
+      <noscript><p class="calculator-note">{bi("Enable JavaScript to use the calculator.", "请启用 JavaScript 以使用计算器。")}</p></noscript>
+
+      <section class="calculator-note" aria-labelledby="calculator-note-title">
+        <h2 id="calculator-note-title">{bi("How it’s calculated", "计算方法")}</h2>
+        <p>{bi("The purchase day counts as day one. The price is divided by the days you’ve owned it, using 30.4375 days per month and 365.25 days per year. A purchase held for less than a month or year uses one month or year for that average.",
+               "购买当天算第 1 天。价格按持有天数折算，每月按 30.4375 天、每年按 365.25 天。不满一个月或一年时，月均和年均分别按一个月和一年计算。")}</p>
+        <p>{bi("The calculation runs in your browser and uses your selected currency.", "计算在浏览器本地完成，结果以你选择的币种显示。")}</p>
+      </section>
+    </main>
+{doc_footer()}"""
+    return (head(title_en, title_zh, "doc-page calculator-page", "corner", description, page_metadata)
+            + header("calculator") + body + FOOT_SCRIPT)
+
+
 (OUT / "contact.html").write_text(contact_page(), encoding="utf-8")
 (OUT / "index.html").write_text(home(), encoding="utf-8")
+(OUT / "purchase-cost-calculator.html").write_text(calculator_page(), encoding="utf-8")
 (OUT / "changelog.html").write_text(
     doc_page("changelog.html", "changelog", "EON — Changelog", "EON —— 更新日志", "Release history", "版本记录"),
     encoding="utf-8")
