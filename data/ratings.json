@@ -1,0 +1,47 @@
+{
+  "asOf": "2026-12-08",
+  "count": 54,
+  "average": 4.852,
+  "storefronts": [
+    {
+      "cc": "cn",
+      "average": 4.8,
+      "count": 41
+    },
+    {
+      "cc": "us",
+      "average": 5,
+      "count": 6
+    },
+    {
+      "cc": "jp",
+      "average": 5,
+      "count": 2
+    },
+    {
+      "cc": "nz",
+      "average": 5,
+      "count": 1
+    },
+    {
+      "cc": "sg",
+      "average": 5,
+      "count": 1
+    },
+    {
+      "cc": "hk",
+      "average": 5,
+      "count": 1
+    },
+    {
+      "cc": "es",
+      "average": 5,
+      "count": 1
+    },
+    {
+      "cc": "fi",
+      "average": 5,
+      "count": 1
+    }
+  ]
+}

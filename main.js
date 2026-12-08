@@ -79,7 +79,9 @@
       geo = { cx: W - r * 1.25, cy: r * 1.55 + 40, r };
     } else {
       const r = Math.min(W, H) * (W < 720 ? 0.36 : 0.3);
-      geo = { cx: W / 2, cy: H * 0.5, r };
+      // data-moon-y moves it off centre (the home page lifts it above the phones).
+      const y = parseFloat(canvas.dataset.moonY);
+      geo = { cx: W / 2, cy: H * (Number.isFinite(y) ? y : 0.5), r };
     }
   }
 
@@ -527,4 +529,103 @@
       setMenu(false);
     }
   });
+})();
+
+/* ======================================================================
+   Home showcase: sky dims past the hero, sections reveal, moons count down
+   ====================================================================== */
+
+(function () {
+  "use strict";
+  if (!document.body.classList.contains("home")) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const html = document.documentElement;
+
+  // Past the first screen the moon steps back so the screenshots read cleanly.
+  const sky = document.querySelector(".sky");
+  let skyQueued = false;
+  function dimSky() {
+    skyQueued = false;
+    const k = Math.min(window.scrollY / (window.innerHeight * 0.9), 1);
+    sky.style.opacity = String(1 - k * 0.86);
+    html.classList.toggle("is-scrolled", window.scrollY > 24);
+  }
+  if (sky) {
+    window.addEventListener("scroll", () => {
+      if (!skyQueued) { skyQueued = true; requestAnimationFrame(dimSky); }
+    }, { passive: true });
+    dimSky();
+  }
+
+  const reveals = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach((el) => el.classList.add("is-in"));
+  } else {
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  /* Moon row. Each subscription's moon waxes as its charge gets closer and is full
+     on the day ("Today"), then starts over as a new moon — like the app's cards. */
+  const row = document.querySelector(".moon-row");
+  if (!row) return;
+  const items = Array.from(row.querySelectorAll(".moon-item")).map((li) => ({
+    li,
+    base: parseFloat(li.dataset.days),
+    path: li.querySelector(".moon-lit"),
+    label: li.querySelector(".moon-days"),
+    shown: null,
+  }));
+  const CYCLE = 15;          // days in the demo loop
+  const DAY_MS = 1400;       // one demo day
+
+  function litPath(f) {
+    const cx = 20, cy = 20, r = 17;
+    if (f >= 0.995) return `M${cx} ${cy - r}A${r} ${r} 0 1 1 ${cx} ${cy + r}A${r} ${r} 0 1 1 ${cx} ${cy - r}Z`;
+    const rx = (r * Math.abs(1 - 2 * f)).toFixed(2);
+    return `M${cx} ${cy - r}A${r} ${r} 0 0 1 ${cx} ${cy + r}A${rx} ${r} 0 0 ${f < 0.5 ? 0 : 1} ${cx} ${cy - r}Z`;
+  }
+
+  function draw(t) {
+    const lang = html.getAttribute("data-lang") === "zh" ? "zh" : "en";
+    for (const it of items) {
+      const d = (((it.base - t) % CYCLE) + CYCLE) % CYCLE;
+      const today = d < 1;
+      const f = today ? 1 : 0.92 - ((d - 1) / (CYCLE - 1)) * 0.88;
+      it.path.setAttribute("d", litPath(f));
+      const n = Math.floor(d);
+      const key = lang + n;
+      if (it.shown !== key) {
+        it.shown = key;
+        it.label.textContent = today ? row.dataset["today" + (lang === "zh" ? "Zh" : "En")]
+          : row.dataset["days" + (lang === "zh" ? "Zh" : "En")].replace("{n}", n);
+        it.li.classList.toggle("is-today", today);
+      }
+    }
+  }
+
+  let visible = false, clock = 0, last = null;
+  draw(0);
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => draw(clock)));
+  if (reduceMotion) return;
+
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    if (visible) { last = null; requestAnimationFrame(tick); }
+  }).observe(row);
+
+  function tick(now) {
+    if (!visible) return;
+    if (last !== null) clock += (now - last) / DAY_MS;
+    last = now;
+    draw(clock);
+    requestAnimationFrame(tick);
+  }
 })();

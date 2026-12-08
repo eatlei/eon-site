@@ -30,7 +30,7 @@
 <body class="home">
   <!-- Night sky + a moon that slowly walks through its phases (drawn in main.js). -->
   <div class="bg" aria-hidden="true">
-    <canvas class="sky" data-moon="hero"></canvas>
+    <canvas class="sky" data-moon="hero" data-moon-y="0.43"></canvas>
     <div class="bg-grain"></div>
   </div>
 
@@ -70,13 +70,14 @@
       <a class="mobile-sign-in" href="https://apps.apple.com/app/id6771706897" data-href-en="https://apps.apple.com/app/id6771706897" data-href-zh="https://apps.apple.com/cn/app/id6771706897" target="_blank" rel="noopener" style="--i: 5"><i class="fa-brands fa-apple" aria-hidden="true"></i> <span class="en">Download on the App Store</span><span class="zh">在 App Store 下载</span></a>
     </nav>
 
+    <div class="hero-screen">
     <main class="hero">
-      <div class="trust anim" style="--d: 0.05s">
-        <span class="trust-avatar a1" title="iPhone"><span class="trust-inner"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span></span>
-        <span class="trust-avatar a2" title="iPad"><span class="trust-inner"><i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i></span></span>
-        <span class="trust-avatar a3" title="Mac"><span class="trust-inner"><i class="fa-solid fa-laptop" aria-hidden="true"></i></span></span>
-        <span class="trust-pill"><span class="en">Free on iPhone, iPad &amp; Mac</span><span class="zh">iPhone · iPad · Mac 免费使用</span></span>
-      </div>
+      <a class="trust anim" href="#reviews" style="--d: 0.05s">
+        <span class="trust-rating"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><b>4.9</b></span>
+        <span class="trust-text"><span class="en">54 ratings worldwide</span><span class="zh">全球 54 个评分</span></span>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <span class="trust-text"><span class="en">Free on iPhone, iPad &amp; Mac</span><span class="zh">iPhone · iPad · Mac 免费</span></span>
+      </a>
 
       <h1 class="headline anim">
         <span class="en">
@@ -93,30 +94,381 @@
         <span class="en">Track every renewal, get reminded before you're charged, and see where your money goes — private by design, synced through your own iCloud.</span><span class="zh">记下每一次续费，扣费前提醒你，看清钱都花在了哪里 —— 隐私优先，只通过你自己的 iCloud 同步。</span>
       </p>
 
-      <a class="cta anim" href="https://apps.apple.com/app/id6771706897" data-href-en="https://apps.apple.com/app/id6771706897" data-href-zh="https://apps.apple.com/cn/app/id6771706897" target="_blank" rel="noopener" style="--d: 0.4s"><i class="fa-brands fa-apple" aria-hidden="true"></i> <span class="en">Get EON</span><span class="zh">免费下载</span></a>
+      <div class="cta-row anim" style="--d: 0.4s">
+        <a class="cta" href="https://apps.apple.com/app/id6771706897" data-href-en="https://apps.apple.com/app/id6771706897" data-href-zh="https://apps.apple.com/cn/app/id6771706897" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> <span class="en">Get EON free</span><span class="zh">免费下载</span></a>
+        <a class="cta-ghost" href="#features"><span class="en">See what it does</span><span class="zh">看看它能做什么</span> <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+      </div>
     </main>
+    </div>
 
-    <footer class="stats" aria-label="EON">
-      <div class="stat anim" style="--d: 0.50s">
+    <div class="hero-devices" aria-label="EON on iPhone">
+        <figure class="phone side left"><img class="en" src="assets/shots/en/cards.webp" alt="Upcoming charges as stacked cards" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/cards.webp" alt="即将扣费卡片叠放" loading="lazy" decoding="async" width="600" height="1304" /></figure>
+        <figure class="phone center"><img class="en" src="assets/shots/en/dashboard.webp" alt="EON overview: this month’s total and what’s due next" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/dashboard.webp" alt="EON 总览：本月总额和即将扣费" loading="lazy" decoding="async" width="600" height="1304" /></figure>
+        <figure class="phone side right"><img class="en" src="assets/shots/en/grid.webp" alt="Subscriptions in a colourful grid" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/grid.webp" alt="订阅卡片网格" loading="lazy" decoding="async" width="600" height="1304" /></figure>
+    </div>
+
+    <div class="home-sections">
+    <section class="stats reveal" aria-label="EON">
+      <div class="stat">
         <span class="stat-icon" aria-hidden="true">$</span>
         <span class="stat-value" data-target="48" data-suffix="" data-decimals="0">0</span>
         <span class="stat-label"><span class="en">Currencies, rates updated daily</span><span class="zh">种货币，汇率每日更新</span></span>
       </div>
-      <div class="stat anim" style="--d: 0.58s">
+      <div class="stat">
         <span class="stat-icon" aria-hidden="true">#</span>
         <span class="stat-value" data-target="210" data-suffix="" data-decimals="0">0</span>
         <span class="stat-label"><span class="en">Built-in service icons</span><span class="zh">个内置服务图标</span></span>
       </div>
-      <div class="stat anim" style="--d: 0.66s">
+      <div class="stat">
         <span class="stat-icon" aria-hidden="true">*</span>
         <span class="stat-value" data-target="8" data-suffix="" data-decimals="0">0</span>
         <span class="stat-label"><span class="en">Languages</span><span class="zh">种语言</span></span>
       </div>
-      <div class="stat anim" style="--d: 0.74s">
+      <div class="stat">
         <span class="stat-icon" aria-hidden="true">%</span>
         <span class="stat-value" data-target="100" data-suffix="%" data-decimals="0">0%</span>
         <span class="stat-label"><span class="en">Free — no ads, no account</span><span class="zh">免费 · 无广告 · 无需注册</span></span>
       </div>
+    </section>
+    <section class="feature reveal" id="features">
+      <div class="feature-copy">
+        <p class="eyebrow"><span class="en">Moon-phase countdown</span><span class="zh">月相倒计时</span></p>
+        <h2><span class="en">Fuller means sooner.<br />Full moon, billing day.</span><span class="zh">越圆，越近。<br />满月那天扣费。</span></h2>
+        <p class="lede"><span class="en">Every subscription gets its own moon. It waxes as the next charge gets closer and is full on the day you’re billed, so you can tell what’s coming without reading a single date.</span><span class="zh">每一笔订阅都有一轮自己的月亮。离扣费越近，月亮越圆，满月就是扣费那天。不用看日期，扫一眼就知道哪笔快到了。</span></p>
+        <ul class="moon-row" aria-hidden="true" data-today-en="Today" data-today-zh="今天" data-days-en="{n}d" data-days-zh="{n} 天">
+          <li class="moon-item" data-days="0" style="--tint: #e50914">
+            <svg class="moon-svg" viewBox="0 0 40 40" aria-hidden="true"><circle class="moon-dark" cx="20" cy="20" r="17" /><path class="moon-lit" d="" /></svg>
+            <span class="moon-days"></span>
+            <span class="moon-name"><img src="assets/icons/netflix.webp" alt="" width="16" height="16" />Netflix</span>
+          </li>
+          <li class="moon-item" data-days="2" style="--tint: #1db954">
+            <svg class="moon-svg" viewBox="0 0 40 40" aria-hidden="true"><circle class="moon-dark" cx="20" cy="20" r="17" /><path class="moon-lit" d="" /></svg>
+            <span class="moon-days"></span>
+            <span class="moon-name"><img src="assets/icons/spotify.webp" alt="" width="16" height="16" />Spotify</span>
+          </li>
+          <li class="moon-item" data-days="4" style="--tint: #74aa9c">
+            <svg class="moon-svg" viewBox="0 0 40 40" aria-hidden="true"><circle class="moon-dark" cx="20" cy="20" r="17" /><path class="moon-lit" d="" /></svg>
+            <span class="moon-days"></span>
+            <span class="moon-name"><img src="assets/icons/chatgpt.webp" alt="" width="16" height="16" />ChatGPT</span>
+          </li>
+          <li class="moon-item" data-days="6" style="--tint: #d97757">
+            <svg class="moon-svg" viewBox="0 0 40 40" aria-hidden="true"><circle class="moon-dark" cx="20" cy="20" r="17" /><path class="moon-lit" d="" /></svg>
+            <span class="moon-days"></span>
+            <span class="moon-name"><img src="assets/icons/claude.webp" alt="" width="16" height="16" />Claude</span>
+          </li>
+          <li class="moon-item" data-days="9" style="--tint: #9a9a9a">
+            <svg class="moon-svg" viewBox="0 0 40 40" aria-hidden="true"><circle class="moon-dark" cx="20" cy="20" r="17" /><path class="moon-lit" d="" /></svg>
+            <span class="moon-days"></span>
+            <span class="moon-name"><img src="assets/icons/notion.webp" alt="" width="16" height="16" />Notion</span>
+          </li>
+          <li class="moon-item" data-days="12" style="--tint: #ff3d3d">
+            <svg class="moon-svg" viewBox="0 0 40 40" aria-hidden="true"><circle class="moon-dark" cx="20" cy="20" r="17" /><path class="moon-lit" d="" /></svg>
+            <span class="moon-days"></span>
+            <span class="moon-name"><img src="assets/icons/youtube.webp" alt="" width="16" height="16" />YouTube</span>
+          </li>
+        </ul>
+      </div>
+      <div class="feature-shots duo">
+        <figure class="phone back"><img class="en" src="assets/shots/en/list.webp" alt="Subscription list with a small moon on each row" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/list.webp" alt="订阅列表，每一行都有一轮小月亮" loading="lazy" decoding="async" width="600" height="1304" /></figure><figure class="phone front"><img class="en" src="assets/shots/en/detail.webp" alt="Subscription detail with a ring of moons around the Claude icon" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/detail.webp" alt="订阅详情：Claude 图标外一圈月相" loading="lazy" decoding="async" width="600" height="1304" /></figure>
+      </div>
+    </section>
+
+    <section class="feature reveal flip" id="upcoming">
+      <div class="feature-copy">
+        <p class="eyebrow"><span class="en">Upcoming &amp; reminders</span><span class="zh">即将扣费 · 提醒</span></p>
+        <h2><span class="en">A heads-up<br />before every charge.</span><span class="zh">每一笔扣费，<br />都提前告诉你。</span></h2>
+        <p class="lede"><span class="en">Everything due in the next 7, 30 or 90 days, lined up by date, plus a calendar for the month or the whole year. Pick how many days ahead each subscription reminds you, and free trials remind you before they end.</span><span class="zh">未来 7 天、30 天、90 天要扣的每一笔，按日子排好；也能按月或全年在日历里看。每笔订阅可以单独设提前几天提醒，免费试用结束前也会提醒你。</span></p>
+        <ul class="points">
+          <li><i class="fa-solid fa-bell" aria-hidden="true"></i><span class="en">Reminders are local notifications on your device</span><span class="zh">提醒是本机通知，不经过任何服务器</span></li>
+          <li><i class="fa-solid fa-list-check" aria-hidden="true"></i><span class="en">Optionally add a renewal to Apple Reminders</span><span class="zh">也可以把续费加进「提醒事项」</span></li>
+        </ul>
+      </div>
+      <div class="feature-shots duo">
+        <figure class="phone back"><img class="en" src="assets/shots/en/upcoming.webp" alt="Upcoming charges on a timeline" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/upcoming.webp" alt="即将扣费时间轴" loading="lazy" decoding="async" width="600" height="1304" /></figure><figure class="phone front"><img class="en" src="assets/shots/en/calendar.webp" alt="Subscription calendar for December" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/calendar.webp" alt="订阅日历：12 月" loading="lazy" decoding="async" width="600" height="1304" /></figure>
+      </div>
+    </section>
+
+    <section class="feature reveal" id="spending">
+      <div class="feature-copy">
+        <p class="eyebrow"><span class="en">Where the money goes</span><span class="zh">钱花在哪</span></p>
+        <h2><span class="en">See the whole picture,<br />in your currency.</span><span class="zh">花了多少，<br />一目了然。</span></h2>
+        <p class="lede"><span class="en">Categories show your spending by month, quarter, year or all time. Lifetime totals add up what each subscription has cost you so far, with 48 currencies converted at daily rates.</span><span class="zh">支出分类按月、季、年或全部看占比；累计支付算出每笔订阅至今一共花了多少。48 种货币按每日汇率换算成你的默认币种。</span></p>
+      </div>
+      <div class="feature-shots duo">
+        <figure class="phone back"><img class="en" src="assets/shots/en/categories.webp" alt="Spending by category as a chart" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/categories.webp" alt="支出分类图表" loading="lazy" decoding="async" width="600" height="1304" /></figure><figure class="phone front"><img class="en" src="assets/shots/en/lifetime.webp" alt="Lifetime spending ranked by subscription" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/lifetime.webp" alt="累计支付排行" loading="lazy" decoding="async" width="600" height="1304" /></figure>
+      </div>
+    </section>
+
+    <section class="feature reveal flip" id="buyouts">
+      <div class="feature-copy">
+        <p class="eyebrow"><span class="en">One-time purchases</span><span class="zh">买断</span></p>
+        <h2><span class="en">Apps you bought once<br />count too.</span><span class="zh">买断的 App，<br />也算一笔账。</span></h2>
+        <p class="lede"><span class="en">Keep your one-time purchases next to your subscriptions. EON shows how long you’ve owned each one and what it works out to per day, month and year. Use it long enough and it becomes ∞ Indefinite.</span><span class="zh">买断的 App 和订阅放在一起记。EON 会算出每个买断已经用了多久，折算到每天、每月、每年是多少钱；用得够久，日均几乎为零，就成了「∞ 无限期」。</span></p>
+        <a class="text-link" href="purchase-cost-calculator.html"><span class="en">Try the purchase cost calculator</span><span class="zh">试试买断成本计算器</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="feature-shots duo">
+        <figure class="phone back"><img class="en" src="assets/shots/en/buyouts.webp" alt="One-time purchases in a grid" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/buyouts.webp" alt="买断网格" loading="lazy" decoding="async" width="600" height="1304" /></figure><figure class="phone front"><img class="en" src="assets/shots/en/buyout-procreate.webp" alt="Procreate owned for almost seven years, now Indefinite" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/buyout-procreate.webp" alt="Procreate：已拥有 6 年 11 个月，∞ 无限期" loading="lazy" decoding="async" width="600" height="1304" /></figure>
+      </div>
+    </section>
+
+    <section class="feature reveal">
+      <div class="feature-copy">
+        <p class="eyebrow"><span class="en">New ways to look</span><span class="zh">换个角度看</span></p>
+        <h2><span class="en">Orbits, and<br />a printed receipt.</span><span class="zh">订阅星图，<br />和一张小票。</span></h2>
+        <p class="lede"><span class="en">Subscription Orbits draws your next charges as orbits, one per subscription. A full lap means billing day. Your lifetime spending also prints as a receipt. Both save as images you can share.</span><span class="zh">订阅星图把接下来的扣费画成轨道，每笔订阅一条，走满一圈就是扣费日；累计支付还能打成一张小票。两样都能存成图片分享。</span></p>
+      </div>
+      <div class="feature-shots duo">
+        <figure class="phone back"><img class="en" src="assets/shots/en/orbit.webp" alt="Subscription Orbits" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/orbit.webp" alt="订阅星图" loading="lazy" decoding="async" width="600" height="1304" /></figure><figure class="phone front"><img class="en" src="assets/shots/en/receipt.webp" alt="Lifetime spending printed as a receipt" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/receipt.webp" alt="累计支付打成的小票" loading="lazy" decoding="async" width="600" height="1304" /></figure>
+      </div>
+    </section>
+
+    <section class="feature reveal flip" id="widgets">
+      <div class="feature-copy">
+        <p class="eyebrow"><span class="en">Widgets</span><span class="zh">小组件</span></p>
+        <h2><span class="en">On your Home Screen<br />and Lock Screen.</span><span class="zh">桌面和锁屏，<br />随时看一眼。</span></h2>
+        <p class="lede"><span class="en">Moon phases, your next charge and this month’s total, without opening the app.</span><span class="zh">订阅月相、下次扣费、本月总额，不用打开 App 就能看到。</span></p>
+      </div>
+      <div class="feature-shots solo">
+        <figure class="phone solo"><img class="en" src="assets/shots/en/widgets.webp" alt="EON widgets on the Home Screen" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/widgets.webp" alt="桌面上的 EON 小组件" loading="lazy" decoding="async" width="600" height="1304" /></figure>
+      </div>
+    </section>
+    <section class="platforms reveal" id="ipad">
+      <div class="section-head">
+        <p class="eyebrow"><span class="en">iPhone · iPad · Mac</span><span class="zh">iPhone · iPad · Mac</span></p>
+        <h2><span class="en">Made for every screen you use.</span><span class="zh">每一块屏幕，都认真适配。</span></h2>
+        <p class="lede center"><span class="en">A sidebar layout on iPad and Mac, and the inner and outer displays of iPhone Duo. Turn on iCloud sync and the same records show up everywhere, through your own iCloud.</span><span class="zh">iPad 和 Mac 上是侧边栏布局，iPhone Duo 的内外屏也都适配好了。打开 iCloud 同步，同一份数据通过你自己的 iCloud 出现在每台设备上。</span></p>
+      </div>
+      <figure class="tablet">
+        <img class="en" src="assets/shots/en/ipad-dashboard.webp" alt="EON overview on iPad" loading="lazy" decoding="async" width="1000" height="1333" />
+        <img class="zh" src="assets/shots/zh/ipad-dashboard.webp" alt="iPad 上的 EON 总览" loading="lazy" decoding="async" width="1000" height="1333" />
+      </figure>
+    </section>
+    <section class="more reveal" id="more">
+      <div class="section-head">
+        <p class="eyebrow"><span class="en">And more</span><span class="zh">还有这些</span></p>
+        <h2><span class="en">The details add up.</span><span class="zh">细节都替你想到了。</span></h2>
+      </div>
+      <div class="tile-grid">
+        <div class="tile">
+          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+          <h3><span class="en">Match icons</span><span class="zh">一键匹配图标</span></h3>
+          <p><span class="en">Finds the real App Store icon by name. Nothing changes until you confirm.</span><span class="zh">按名称从 App Store 找到真图标，确认后才替换。</span></p>
+        </div>
+        <div class="tile">
+          <i class="fa-solid fa-file-import" aria-hidden="true"></i>
+          <h3><span class="en">Import &amp; back up</span><span class="zh">导入与备份</span></h3>
+          <p><span class="en">Bring subscriptions in from a file, and keep JSON backups that can include icons.</span><span class="zh">从文件导入订阅，JSON 备份可以连图标一起保存。</span></p>
+        </div>
+        <div class="tile">
+          <i class="fa-solid fa-coins" aria-hidden="true"></i>
+          <h3><span class="en">48 currencies</span><span class="zh">48 种货币</span></h3>
+          <p><span class="en">Rates update daily and everything adds up in your default currency.</span><span class="zh">汇率每日更新，统一换算成你的默认币种。</span></p>
+        </div>
+        <div class="tile">
+          <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+          <h3><span class="en">Price history</span><span class="zh">调价记录</span></h3>
+          <p><span class="en">Price changes and extra charges live on each subscription’s timeline.</span><span class="zh">涨价、追加支出都记在每笔订阅的时间轴上。</span></p>
+        </div>
+        <div class="tile">
+          <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+          <h3><span class="en">Shared plans</span><span class="zh">分摊</span></h3>
+          <p><span class="en">Split a family plan and see the share you actually pay.</span><span class="zh">家庭套餐分摊，看到你实际要付的那一份。</span></p>
+        </div>
+        <div class="tile">
+          <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+          <h3><span class="en">Free trials</span><span class="zh">免费试用</span></h3>
+          <p><span class="en">Track trials and get reminded before they turn into a charge.</span><span class="zh">记下试用期，转成扣费之前提醒你。</span></p>
+        </div>
+        <div class="tile">
+          <i class="fa-solid fa-clone" aria-hidden="true"></i>
+          <h3><span class="en">Duplicate check</span><span class="zh">重复检查</span></h3>
+          <p><span class="en">Finds subscriptions you’ve entered twice and helps clean them up.</span><span class="zh">找出录了两遍的订阅，帮你清理掉。</span></p>
+        </div>
+        <div class="tile">
+          <i class="fa-solid fa-language" aria-hidden="true"></i>
+          <h3><span class="en">8 languages</span><span class="zh">8 种语言</span></h3>
+          <p><span class="en">English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español.</span><span class="zh">English、简体中文、繁體中文、日本語、한국어、Deutsch、Français、Español。</span></p>
+        </div>
+      </div>
+    </section>
+    <section class="privacy-band reveal" id="privacy">
+      <div class="section-head">
+        <p class="eyebrow"><span class="en">Private by design</span><span class="zh">隐私优先</span></p>
+        <h2><span class="en">Your subscriptions are your business.</span><span class="zh">你订了什么，只有你知道。</span></h2>
+      </div>
+      <div class="privacy-grid">
+        <div class="privacy-item">
+          <i class="fa-solid fa-user-slash" aria-hidden="true"></i>
+          <h3><span class="en">No account</span><span class="zh">无需注册</span></h3>
+          <p><span class="en">Open it and start. There’s nothing to sign up for.</span><span class="zh">打开就能用，没有账号可注册。</span></p>
+        </div>
+        <div class="privacy-item">
+          <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+          <h3><span class="en">No ads, no tracking</span><span class="zh">无广告 · 无追踪</span></h3>
+          <p><span class="en">No analytics, advertising or third-party tracking SDKs.</span><span class="zh">没有统计分析、广告和第三方追踪 SDK。</span></p>
+        </div>
+        <div class="privacy-item">
+          <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+          <h3><span class="en">On your device</span><span class="zh">存在你的设备上</span></h3>
+          <p><span class="en">Your records stay on your device and are never sent to our servers.</span><span class="zh">你的记录保存在设备上，不会发到我们的服务器。</span></p>
+        </div>
+        <div class="privacy-item">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <h3><span class="en">Your own iCloud</span><span class="zh">你自己的 iCloud</span></h3>
+          <p><span class="en">Optional sync runs through your own iCloud, handled entirely by Apple.</span><span class="zh">可选的同步走你自己的 iCloud，全程由 Apple 处理。</span></p>
+        </div>
+      </div>
+      <p class="section-note"><a href="privacy.html"><span class="en">Read the privacy policy</span><span class="zh">阅读隐私政策</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+    </section>
+    <section class="reviews reveal" id="reviews">
+      <div class="section-head">
+        <p class="eyebrow"><span class="en">Reviews</span><span class="zh">用户评价</span></p>
+        <h2><span class="en">Loved around the world.</span><span class="zh">来自世界各地的好评。</span></h2>
+        <div class="rating">
+          <span class="rating-num">4.9</span>
+          <span class="rating-meta"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span><span class="en">54 ratings on the App Store in 8 countries and regions</span><span class="zh">54 个评分，来自 8 个国家和地区的 App Store</span></span></span>
+        </div>
+      </div>
+      <div class="review-grid">
+        <figure class="review">
+          <div class="review-top"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-store"><span class="en">App Store · China</span><span class="zh">App Store · 中国</span></span></div>
+          <div class="en">
+            <p class="review-title">Highly recommended</p>
+            <blockquote>It looks great, and you can pick icons directly for both Chinese and international services. Costs are flexible to set up yet quick to add. A perfect app!</blockquote>
+            <details class="review-orig"><summary><i class="fa-solid fa-language" aria-hidden="true"></i> Translated from Chinese · Show original</summary>
+              <p lang="zh-Hans"><b>十分推荐</b> 界面观感很好，针对国内外订阅可以直接选图标好评，订阅费用计算方式灵活的同时又很方便添加。完美的 app！</p></details>
+          </div><div class="zh">
+            <p class="review-title" lang="zh-Hans">十分推荐</p>
+            <blockquote lang="zh-Hans">界面观感很好，针对国内外订阅可以直接选图标好评，订阅费用计算方式灵活的同时又很方便添加。完美的 app！</blockquote>
+          </div>
+          <figcaption><span class="review-name">向电子羊投降的失眠患者</span><time datetime="2026-11-29">2026-11-29</time></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review-top"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-store"><span class="en">App Store · China</span><span class="zh">App Store · 中国</span></span></div>
+          <div class="en">
+            <p class="review-title">What’s good, and a few suggestions</p>
+            <blockquote>This app has really helped me. It saves me the time I used to spend tallying what I pay for subscriptions each month. The design and device support are excellent too. …</blockquote>
+            <details class="review-orig"><summary><i class="fa-solid fa-language" aria-hidden="true"></i> Translated from Chinese · Show original</summary>
+              <p lang="zh-Hans"><b>优点与建议</b> 这款软件真的帮助了我很多，省去了我整理每月花在订阅上的钱的时间。整体的设计和适配也很优秀。…</p></details>
+          </div><div class="zh">
+            <p class="review-title" lang="zh-Hans">优点与建议</p>
+            <blockquote lang="zh-Hans">这款软件真的帮助了我很多，省去了我整理每月花在订阅上的钱的时间。整体的设计和适配也很优秀。…</blockquote>
+          </div>
+          <figcaption><span class="review-name">xiLumia</span><time datetime="2026-12-05">2026-12-05</time></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review-top"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-store"><span class="en">App Store · China</span><span class="zh">App Store · 中国</span></span></div>
+          <div class="en">
+            <p class="review-title">So easy to use</p>
+            <blockquote>A really clean interface. Which apps are about to charge and how many days are left are clear at a glance. I just sent feedback asking for a feature I thought was missing, and it turns out it was there all along, haha. I hope you keep making this!</blockquote>
+            <details class="review-orig"><summary><i class="fa-solid fa-language" aria-hidden="true"></i> Translated from Chinese · Show original</summary>
+              <p lang="zh-Hans"><b>好用好用</b> 界面非常简洁 到期扣费的app和充值剩余天数也一目了然 刚才反馈了一个我以为没有但是早就有的功能哈哈 希望老师能一直做下去！</p></details>
+          </div><div class="zh">
+            <p class="review-title" lang="zh-Hans">好用好用</p>
+            <blockquote lang="zh-Hans">界面非常简洁 到期扣费的app和充值剩余天数也一目了然 刚才反馈了一个我以为没有但是早就有的功能哈哈 希望老师能一直做下去！</blockquote>
+          </div>
+          <figcaption><span class="review-name">贾森基德觉得难看</span><time datetime="2026-12-03">2026-12-03</time></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review-top"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-store"><span class="en">App Store · China</span><span class="zh">App Store · 中国</span></span></div>
+          <div class="en">
+            <p class="review-title">Great to use!</p>
+            <blockquote>Free and well designed, and it covers every way you might be subscribed. No reason not to recommend it!</blockquote>
+            <details class="review-orig"><summary><i class="fa-solid fa-language" aria-hidden="true"></i> Translated from Chinese · Show original</summary>
+              <p lang="zh-Hans"><b>好用！</b> 免费又有设计感，考虑到了各种订阅的途径，没有理由不强推！</p></details>
+          </div><div class="zh">
+            <p class="review-title" lang="zh-Hans">好用！</p>
+            <blockquote lang="zh-Hans">免费又有设计感，考虑到了各种订阅的途径，没有理由不强推！</blockquote>
+          </div>
+          <figcaption><span class="review-name">zhou周</span><time datetime="2026-09-26">2026-09-26</time></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review-top"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-store"><span class="en">App Store · China</span><span class="zh">App Store · 中国</span></span></div>
+          <div class="en">
+            <p class="review-title">Genuinely useful</p>
+            <blockquote>The developer doesn’t charge for it, and the layout and UI feel so comfortable. Please keep updating it 😭😭😭😭</blockquote>
+            <details class="review-orig"><summary><i class="fa-solid fa-language" aria-hidden="true"></i> Translated from Chinese · Show original</summary>
+              <p lang="zh-Hans"><b>个人感觉非常实用的一个软件</b> 开发者不收费布局和ui很舒服，请你一定要一直更新下去啊😭😭😭😭</p></details>
+          </div><div class="zh">
+            <p class="review-title" lang="zh-Hans">个人感觉非常实用的一个软件</p>
+            <blockquote lang="zh-Hans">开发者不收费布局和ui很舒服，请你一定要一直更新下去啊😭😭😭😭</blockquote>
+          </div>
+          <figcaption><span class="review-name">阿卡林お.</span><time datetime="2026-10-24">2026-10-24</time></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review-top"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-store"><span class="en">App Store · China</span><span class="zh">App Store · 中国</span></span></div>
+          <div class="en">
+            <p class="review-title">A great experience</p>
+            <blockquote>Beautiful design and layout.</blockquote>
+            <details class="review-orig"><summary><i class="fa-solid fa-language" aria-hidden="true"></i> Translated from Chinese · Show original</summary>
+              <p lang="zh-Hans"><b>使用体验很好</b> 很好看的设计与排版</p></details>
+          </div><div class="zh">
+            <p class="review-title" lang="zh-Hans">使用体验很好</p>
+            <blockquote lang="zh-Hans">很好看的设计与排版</blockquote>
+          </div>
+          <figcaption><span class="review-name">TIan天涯过客</span><time datetime="2026-11-26">2026-11-26</time></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review-top"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-store"><span class="en">App Store · China</span><span class="zh">App Store · 中国</span></span></div>
+          <div class="en">
+            <p class="review-title">So good</p>
+            <blockquote>My husband, my son, my sister-in-law, my grandparents, my mom and dad: the whole family loves this app!</blockquote>
+            <details class="review-orig"><summary><i class="fa-solid fa-language" aria-hidden="true"></i> Translated from Chinese · Show original</summary>
+              <p lang="zh-Hans"><b>超好用</b> 老公儿子嫂子爷爷奶奶爸爸妈妈全家都爱玩的app！</p></details>
+          </div><div class="zh">
+            <p class="review-title" lang="zh-Hans">超好用</p>
+            <blockquote lang="zh-Hans">老公儿子嫂子爷爷奶奶爸爸妈妈全家都爱玩的app！</blockquote>
+          </div>
+          <figcaption><span class="review-name">night_sky123</span><time datetime="2026-07-15">2026-07-15</time></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review-top"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-store"><span class="en">App Store · China</span><span class="zh">App Store · 中国</span></span></div>
+          <div class="en">
+            <p class="review-title">Five stars</p>
+            <blockquote>Bought the developer a coffee ☕️</blockquote>
+            <details class="review-orig"><summary><i class="fa-solid fa-language" aria-hidden="true"></i> Translated from Chinese · Show original</summary>
+              <p lang="zh-Hans"><b>五星好评</b> 赞助作者一杯咖啡☕️</p></details>
+          </div><div class="zh">
+            <p class="review-title" lang="zh-Hans">五星好评</p>
+            <blockquote lang="zh-Hans">赞助作者一杯咖啡☕️</blockquote>
+          </div>
+          <figcaption><span class="review-name">十一点准时睡觉</span><time datetime="2026-11-26">2026-11-26</time></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review-top"><span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-store"><span class="en">App Store · China</span><span class="zh">App Store · 中国</span></span></div>
+          <div class="en">
+            <p class="review-title">Good</p>
+            <blockquote>Really good.</blockquote>
+            <details class="review-orig"><summary><i class="fa-solid fa-language" aria-hidden="true"></i> Translated from Chinese · Show original</summary>
+              <p lang="zh-Hans"><b>好</b> 非常好</p></details>
+          </div><div class="zh">
+            <p class="review-title" lang="zh-Hans">好</p>
+            <blockquote lang="zh-Hans">非常好</blockquote>
+          </div>
+          <figcaption><span class="review-name">咕噜咕噜咕噜咚咚</span><time datetime="2026-11-10">2026-11-10</time></figcaption>
+        </figure>
+      </div>
+      <p class="section-note"><span class="en">Ratings combined across App Store storefronts as of Dec 8, 2026. Reviews are quoted as written; translations are marked.</span><span class="zh">评分为各地区 App Store 合计，截至 2026 年 12 月 8 日。评价按原文摘录，翻译的会标注。</span>
+        <a href="https://apps.apple.com/cn/app/id6771706897?see-all=reviews" data-href-en="https://apps.apple.com/app/id6771706897?see-all=reviews" data-href-zh="https://apps.apple.com/cn/app/id6771706897?see-all=reviews" target="_blank" rel="noopener"><span class="en">Read reviews on the App Store</span><span class="zh">在 App Store 查看</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+    </section>
+    <section class="closing reveal">
+      <svg class="closing-moon" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="cm" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fffaf0" /><stop offset="0.7" stop-color="#f0e4cc" /><stop offset="1" stop-color="#d8c7a6" /></radialGradient></defs><circle cx="60" cy="60" r="54" fill="url(#cm)" /></svg>
+      <h2><span class="en">Start with the next charge.</span><span class="zh">从下一笔扣费开始。</span></h2>
+      <p class="lede center"><span class="en">Free on the App Store. No ads, no account.</span><span class="zh">App Store 免费下载，无广告，无需注册。</span></p>
+      <a class="cta" href="https://apps.apple.com/app/id6771706897" data-href-en="https://apps.apple.com/app/id6771706897" data-href-zh="https://apps.apple.com/cn/app/id6771706897" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> <span class="en">Download on the App Store</span><span class="zh">在 App Store 下载</span></a>
+    </section>
+    </div>
+
+    <footer class="doc-footer">
+      <div class="doc-footer-links">
+        <a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+        <a href="purchase-cost-calculator.html"><span class="en">Calculator</span><span class="zh">买断计算器</span></a>
+        <a href="changelog.html"><span class="en">Changelog</span><span class="zh">更新日志</span></a>
+        <a href="privacy.html"><span class="en">Privacy</span><span class="zh">隐私政策</span></a>
+        <a href="terms.html"><span class="en">Terms</span><span class="zh">使用条款</span></a>
+        <a href="contact.html"><span class="en">Contact</span><span class="zh">联系</span></a>
+      </div>
+      <p>© 2026 EON · <a href="mailto:hi@thisleon.com">hi@thisleon.com</a></p>
     </footer>
   </div>
 
