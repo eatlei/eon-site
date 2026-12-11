@@ -14,10 +14,10 @@
     try { localStorage.setItem("eon-lang", lang); } catch (e) {}
     document.title = lang === "zh" ? html.dataset.titleZh : html.dataset.titleEn;
 
-    document.querySelectorAll(".lang button").forEach((b) => {
+    document.querySelectorAll(".lang [data-l]").forEach((b) => {
       const on = b.dataset.l === lang;
       b.classList.toggle("is-active", on);
-      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-checked", String(on));
     });
 
     // Chinese visitors land straight in the China storefront; everyone else gets the
@@ -27,18 +27,51 @@
     });
   }
 
-  document.querySelectorAll(".lang button").forEach((b) => {
-    b.addEventListener("click", () => setLang(b.dataset.l));
+  // The language dropdown: opens from the globe button, closes on a choice, a click
+  // elsewhere or Escape.
+  const langBox = document.querySelector(".lang");
+  const langToggle = langBox && langBox.querySelector(".lang-toggle");
+
+  function setLangMenu(open) {
+    if (!langBox) return;
+    langBox.classList.toggle("is-open", open);
+    langToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  if (langToggle) {
+    langToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = !langBox.classList.contains("is-open");
+      setLangMenu(open);
+      if (open) (langBox.querySelector("[data-l].is-active") || langBox.querySelector("[data-l]")).focus();
+    });
+    document.addEventListener("click", (e) => {
+      if (!langBox.contains(e.target)) setLangMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && langBox.classList.contains("is-open")) {
+        setLangMenu(false);
+        langToggle.focus();
+      }
+    });
+  }
+
+  document.querySelectorAll(".lang [data-l]").forEach((b) => {
+    b.addEventListener("click", () => {
+      setLang(b.dataset.l);
+      setLangMenu(false);
+    });
   });
   setLang(html.getAttribute("data-lang") === "zh" ? "zh" : "en");
 
   /* ======================================================================
      Night sky + moon phases
      ======================================================================
-     The moon walks new → full → new on a slow loop — a nod to billing cycles.
-     Colours come from the 1.2 icon: warm ivory light with a cool teal edge.
+     The moon is drawn like the app icon: a smooth ivory disc, teal light on one edge
+     and amber on the other, with a dark disc sliding slowly across it — the crescent
+     thins and fills on a long loop, a nod to billing cycles.
 
-     ?phase=0.5 freezes it at one phase (0 new · 0.25 first quarter · 0.5 full). */
+     ?phase=0.5 freezes it (0 thinnest crescent · 1 nearly full). */
 
   const canvas = document.querySelector(".sky");
   const ctx = canvas.getContext("2d");
@@ -46,20 +79,16 @@
   const CYCLE_MS = 36000;
   const GOLD = [252, 228, 180];
   const BLUE = [170, 212, 216];
-  const CREAM = [240, 232, 220];
   const pinned = parseFloat(new URLSearchParams(location.search).get("phase"));
-  const pinnedPhase = Number.isFinite(pinned) ? ((pinned % 1) + 1) % 1 : null;
-  const canFilter = "filter" in ctx;
+  const pinnedPhase = Number.isFinite(pinned) ? Math.min(1, Math.max(0, pinned)) : null;
 
   let W = 0, H = 0, DPR = 1;
   let stars = [];
   let geo = { cx: 0, cy: 0, r: 1 };
-  let tex = null, mask = null, lit = null;
-  let lastPhase = -1;
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   let meteor = null, nextMeteorAt = 4000;
 
-  // Tiny deterministic RNG so the moon's craters are the same on every visit.
+  // Tiny deterministic RNG so the stars are the same on every visit.
   function rng(seed) {
     return () => {
       seed = (seed * 16807) % 2147483647;
@@ -67,134 +96,20 @@
     };
   }
 
-  function makeCanvas(size) {
-    const c = document.createElement("canvas");
-    c.width = c.height = size;
-    return c;
-  }
-
   function computeGeometry() {
     if (mode === "corner") {
-      const r = Math.max(46, Math.min(W, H) * (W < 720 ? 0.2 : 0.15));
-      geo = { cx: W - r * 1.25, cy: r * 1.55 + 40, r };
+      // Doc pages: a small moon in the top-right corner, clear of the content card.
+      const r = Math.max(28, Math.min(72, Math.min(W, H) * 0.075));
+      geo = { cx: W - r * 2.1, cy: r * 1.9 + 72, r };
+    } else if (W < 720) {
+      // Phones: a small moon tucked in the top-right corner, clear of the headline.
+      const r = Math.max(30, W * 0.085);
+      geo = { cx: W - r * 1.9, cy: r * 2.2 + 64, r };
     } else {
-      const r = Math.min(W, H) * (W < 720 ? 0.36 : 0.3);
-      // data-moon-y moves it off centre (the home page lifts it above the phones).
-      const y = parseFloat(canvas.dataset.moonY);
-      geo = { cx: W / 2, cy: H * (Number.isFinite(y) ? y : 0.5), r };
+      // Upper right, off the copy, so the headline reads against clean sky.
+      const r = Math.max(54, Math.min(118, Math.min(W, H) * 0.1));
+      geo = { cx: W * 0.83, cy: Math.max(r * 1.6 + 70, H * 0.26), r };
     }
-  }
-
-  // The full, fully-lit moon surface. Built once per resize.
-  function buildTexture() {
-    const r = geo.r * DPR;
-    const size = Math.ceil(r * 2) + 2;
-    tex = makeCanvas(size);
-    mask = makeCanvas(size);
-    lit = makeCanvas(size);
-    const t = tex.getContext("2d");
-    const c = size / 2;
-
-    t.save();
-    t.beginPath();
-    t.arc(c, c, r, 0, Math.PI * 2);
-    t.clip();
-
-    // Base: warm gold (bottom-left) → ivory → cool teal-white (top-right), like the icon.
-    const base = t.createLinearGradient(c - r, c + r, c + r, c - r);
-    base.addColorStop(0, `rgb(${GOLD})`);
-    base.addColorStop(0.5, `rgb(${CREAM})`);
-    base.addColorStop(1, "rgb(206, 224, 224)");
-    t.fillStyle = base;
-    t.fillRect(0, 0, size, size);
-
-    // Maria — broad soft seas.
-    const rand = rng(20260918);
-    [[-0.3, -0.25, 0.34], [0.18, -0.05, 0.26], [-0.08, 0.32, 0.22], [0.38, 0.3, 0.16],
-     [0.3, -0.42, 0.14], [-0.45, 0.12, 0.18], [0.02, -0.5, 0.12]].forEach(([x, y, s]) => {
-      const g = t.createRadialGradient(c + x * r, c + y * r, 0, c + x * r, c + y * r, s * r);
-      g.addColorStop(0, "rgba(92, 104, 108, 0.30)");
-      g.addColorStop(0.7, "rgba(92, 104, 108, 0.12)");
-      g.addColorStop(1, "rgba(92, 104, 108, 0)");
-      t.fillStyle = g;
-      t.fillRect(0, 0, size, size);
-    });
-
-    // Craters — dark bowl with a bright rim on the sunward edge.
-    for (let i = 0; i < 46; i++) {
-      const a = rand() * Math.PI * 2;
-      const d = Math.sqrt(rand()) * 0.9;
-      const x = c + Math.cos(a) * d * r;
-      const y = c + Math.sin(a) * d * r;
-      const cr = (rand() * rand() * 0.07 + 0.012) * r;
-      t.beginPath();
-      t.arc(x, y, cr, 0, Math.PI * 2);
-      t.fillStyle = "rgba(78, 88, 92, 0.22)";
-      t.fill();
-      t.beginPath();
-      t.arc(x - cr * 0.18, y - cr * 0.18, cr, Math.PI * 0.85, Math.PI * 1.85);
-      t.strokeStyle = "rgba(255, 252, 240, 0.35)";
-      t.lineWidth = Math.max(0.6, cr * 0.18);
-      t.stroke();
-    }
-
-    // Fine regolith speckle.
-    for (let i = 0; i < 900; i++) {
-      const a = rand() * Math.PI * 2;
-      const d = Math.sqrt(rand());
-      t.fillStyle = rand() < 0.5 ? "rgba(255,255,255,0.10)" : "rgba(58,64,68,0.10)";
-      t.fillRect(c + Math.cos(a) * d * r, c + Math.sin(a) * d * r, 1.2 * DPR, 1.2 * DPR);
-    }
-
-    // Limb darkening — makes it read as a sphere, not a disc.
-    const limb = t.createRadialGradient(c - r * 0.15, c - r * 0.15, r * 0.2, c, c, r);
-    limb.addColorStop(0, "rgba(255, 255, 255, 0.08)");
-    limb.addColorStop(0.75, "rgba(8, 10, 12, 0)");
-    limb.addColorStop(1, "rgba(8, 10, 12, 0.38)");
-    t.fillStyle = limb;
-    t.fillRect(0, 0, size, size);
-    t.restore();
-
-    lastPhase = -1;
-  }
-
-  // Lit region for a waxing moon (lit on the right). Waning is drawn mirrored.
-  // p in [0, 0.5]: 0 = new, 0.25 = first quarter, 0.5 = full.
-  function litPath(g, r, p) {
-    const rx = r * Math.cos(2 * Math.PI * p);
-    g.beginPath();
-    g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, false);
-    g.ellipse(0, 0, Math.abs(rx), r, 0, Math.PI / 2, (3 * Math.PI) / 2, rx > 0);
-    g.closePath();
-  }
-
-  // Re-composite the lit moon only when the phase has actually moved.
-  function updateLit(phase) {
-    if (Math.abs(phase - lastPhase) < 0.0008) return;
-    lastPhase = phase;
-    const size = tex.width;
-    const r = geo.r * DPR;
-
-    const m = mask.getContext("2d");
-    m.setTransform(1, 0, 0, 1, 0, 0);
-    m.clearRect(0, 0, size, size);
-    m.translate(size / 2, size / 2);
-    const waxing = phase <= 0.5;
-    if (!waxing) m.scale(-1, 1);
-    // Soft terminator — the shadow line on a real moon isn't a hard edge.
-    if (canFilter) m.filter = `blur(${Math.max(1, r * 0.035)}px)`;
-    litPath(m, r, waxing ? phase : 1 - phase);
-    m.fillStyle = "#fff";
-    m.fill();
-    if (canFilter) m.filter = "none";
-
-    const l = lit.getContext("2d");
-    l.globalCompositeOperation = "source-over";
-    l.clearRect(0, 0, size, size);
-    l.drawImage(tex, 0, 0);
-    l.globalCompositeOperation = "destination-in";
-    l.drawImage(mask, 0, 0);
-    l.globalCompositeOperation = "source-over";
   }
 
   function resize() {
@@ -219,7 +134,6 @@
     }));
 
     computeGeometry();
-    buildTexture();
   }
 
   function drawStars(t, px, py) {
@@ -271,104 +185,77 @@
     ctx.stroke();
   }
 
-  // Eight small moons on a faint orbit — one full cycle, like a billing period.
-  function drawOrbit(phase, ox, oy) {
-    if (mode !== "hero" || W < 720) return;
-    const { cx, cy, r } = geo;
-    const R = r * 1.32;
-    ctx.beginPath();
-    ctx.arc(cx + ox, cy + oy, R, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(${BLUE}, 0.10)`;
-    ctx.lineWidth = 1;
-    ctx.setLineDash([2, 6]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    const mr = Math.max(4, r * 0.032);
-    for (let i = 0; i < 8; i++) {
-      const p = i / 8;
-      const ang = -Math.PI / 2 + p * Math.PI * 2;
-      const x = cx + ox + Math.cos(ang) * R;
-      const y = cy + oy + Math.sin(ang) * R;
-      let dist = Math.abs(phase - p);
-      dist = Math.min(dist, 1 - dist);
-      const near = Math.max(0, 1 - dist * 8);
-
-      if (near > 0) {
-        const glow = ctx.createRadialGradient(x, y, 0, x, y, mr * 4);
-        glow.addColorStop(0, `rgba(${GOLD}, ${0.35 * near})`);
-        glow.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = glow;
-        ctx.fillRect(x - mr * 4, y - mr * 4, mr * 8, mr * 8);
-      }
-
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.beginPath();
-      ctx.arc(0, 0, mr, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(22, 24, 28, 0.7)";
-      ctx.fill();
-      ctx.strokeStyle = `rgba(${BLUE}, ${0.25 + near * 0.4})`;
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
-      if (p !== 0) {
-        const waxing = p <= 0.5;
-        if (!waxing) ctx.scale(-1, 1);
-        litPath(ctx, mr, waxing ? p : 1 - p);
-        ctx.fillStyle = `rgba(${GOLD}, ${0.45 + near * 0.55})`;
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-  }
+  // phase 0..1 → how far the dark disc sits from the moon's centre, in radii.
+  // 0 leaves a thin crescent, 1 leaves it nearly full.
+  const shadowDistance = (phase) => 0.42 + phase * 0.86;
 
   function drawMoon(phase, ox, oy) {
     const { r } = geo;
     const cx = geo.cx + ox;
     const cy = geo.cy + oy;
-    const illum = (1 - Math.cos(2 * Math.PI * phase)) / 2;
-    const glowBoost = mode === "hero" ? 1 : 1.25;
+    const lit = Math.min(1, Math.max(0, (phase - 0.05) / 0.95));
 
-    // Halo — grows as the moon fills.
-    const halo = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 2.8);
-    halo.addColorStop(0, `rgba(${BLUE}, ${(0.08 + illum * 0.2) * glowBoost})`);
-    halo.addColorStop(0.35, `rgba(${GOLD}, ${(0.03 + illum * 0.07) * glowBoost})`);
-    halo.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = halo;
-    ctx.fillRect(cx - r * 2.8, cy - r * 2.8, r * 5.6, r * 5.6);
+    // Halo: teal on the left edge, amber on the right, like the icon.
+    const teal = ctx.createRadialGradient(cx - r * 0.35, cy + r * 0.1, r * 0.6, cx - r * 0.35, cy + r * 0.1, r * 2.6);
+    teal.addColorStop(0, `rgba(${BLUE}, ${0.16 + lit * 0.1})`);
+    teal.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = teal;
+    ctx.fillRect(cx - r * 3.2, cy - r * 3.2, r * 6.4, r * 6.4);
+    const warm = ctx.createRadialGradient(cx + r * 0.2, cy + r * 0.2, r * 0.8, cx, cy, r * 3.4);
+    warm.addColorStop(0, `rgba(${GOLD}, ${0.1 + lit * 0.08})`);
+    warm.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = warm;
+    ctx.fillRect(cx - r * 3.6, cy - r * 3.6, r * 7.2, r * 7.2);
 
-    const size = tex.width / DPR;
-    const x = cx - size / 2;
-    const y = cy - size / 2;
-
-    // Earthshine: the dark side stays faintly visible.
-    ctx.save();
+    // The disc: ivory, brightest toward the lower left.
+    const disc = ctx.createRadialGradient(cx - r * 0.35, cy + r * 0.3, r * 0.05, cx - r * 0.1, cy + r * 0.1, r * 1.1);
+    disc.addColorStop(0, "#fffdf7");
+    disc.addColorStop(0.5, "#f6eedf");
+    disc.addColorStop(0.85, "#e8d7b6");
+    disc.addColorStop(1, "#d6bf94");
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(16, 18, 22, 0.8)";
+    ctx.fillStyle = disc;
     ctx.fill();
-    ctx.globalAlpha = 0.09;
-    ctx.drawImage(tex, x, y, size, size);
-    ctx.restore();
 
-    // Lit side. Kept translucent on the home page so the headline stays readable.
-    updateLit(phase);
-    ctx.save();
-    ctx.globalAlpha = mode === "hero" ? 0.52 : 0.85;
-    ctx.drawImage(lit, x, y, size, size);
-    ctx.restore();
+    // Rim light: teal on the left, warm on the right.
+    const rim = ctx.createLinearGradient(cx - r, cy, cx + r, cy);
+    rim.addColorStop(0, "rgba(169, 214, 218, 0.95)");
+    rim.addColorStop(0.45, "rgba(255, 255, 255, 0)");
+    rim.addColorStop(1, "rgba(252, 214, 160, 0.7)");
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = Math.max(1, r * 0.03);
+    ctx.stroke();
 
-    // Thin rim around the disc.
+    // The dark disc, coming in from the upper right. Slightly deeper parallax than
+    // the moon, so the two feel apart.
+    const d = shadowDistance(phase) * r;
+    const sr = r * 0.8;
+    const sx = cx + d * Math.SQRT1_2 + ox * 0.35;
+    const sy = cy - d * Math.SQRT1_2 + oy * 0.35;
+    const shade = ctx.createRadialGradient(sx - sr * 0.3, sy + sr * 0.3, sr * 0.1, sx, sy, sr);
+    shade.addColorStop(0, "#26201b");
+    shade.addColorStop(1, "#110f0d");
     ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(${BLUE}, ${0.08 + illum * 0.12})`;
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.fillStyle = shade;
+    ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+    ctx.shadowBlur = r * 0.18;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    // A faint warm edge where the moonlight catches it.
+    const edge = ctx.createLinearGradient(sx - sr, sy + sr, sx + sr * 0.2, sy - sr * 0.2);
+    edge.addColorStop(0, "rgba(252, 228, 180, 0.22)");
+    edge.addColorStop(1, "rgba(252, 228, 180, 0)");
+    ctx.strokeStyle = edge;
     ctx.lineWidth = 1;
     ctx.stroke();
   }
 
   function phaseAt(t) {
-    // Start just past new moon so the first thing people see is a crescent growing.
-    return pinnedPhase ?? ((t / CYCLE_MS) + 0.06) % 1;
+    // Eases back and forth between a thin crescent and a nearly full moon, starting
+    // as a crescent.
+    return pinnedPhase ?? (1 - Math.cos((t / CYCLE_MS) * Math.PI * 2)) / 2 * 0.85 + 0.15;
   }
 
   function render(t) {
@@ -379,7 +266,6 @@
     ctx.clearRect(0, 0, W, H);
     drawStars(t, pointer.x * -10, pointer.y * -10);
     drawMeteor(t);
-    drawOrbit(phase, pointer.x * 6, pointer.y * 6);
     drawMoon(phase, pointer.x * 14, pointer.y * 14);
   }
 
@@ -389,11 +275,10 @@
   }
 
   function renderStill() {
-    // A still, waxing gibbous moon.
-    const still = pinnedPhase ?? 0.36;
+    // A still crescent, like the icon.
+    const still = pinnedPhase ?? 0.45;
     ctx.clearRect(0, 0, W, H);
     drawStars(0, 0, 0);
-    drawOrbit(still, 0, 0);
     drawMoon(still, 0, 0);
   }
 
@@ -613,7 +498,7 @@
 
   let visible = false, clock = 0, last = null;
   draw(0);
-  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => draw(clock)));
+  document.querySelectorAll(".lang [data-l]").forEach((b) => b.addEventListener("click", () => draw(clock)));
   if (reduceMotion) return;
 
   new IntersectionObserver((entries) => {

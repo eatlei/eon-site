@@ -38,7 +38,8 @@ HEAD = """<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet" />
+  <link rel="preload" href="fonts/Fraunces-Display.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/Fraunces-Display-Italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -92,16 +93,25 @@ def header(active):
 {chr(10).join(links)}
       </nav>
 
-      <div class="lang" role="group" aria-label="Language / 语言">
-        <button type="button" data-l="zh" lang="zh-Hans">中</button>
-        <button type="button" data-l="en" lang="en">EN</button>
-      </div>
-
+      <div class="header-end">
       {app_link("sign-in", apple + " " + bi("Download", "下载"))}
+
+      <div class="lang">
+        <button class="lang-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Language / 语言">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span class="lang-current">{bi("EN", "中")}</span>
+          <i class="fa-solid fa-chevron-down lang-chevron" aria-hidden="true"></i>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="menu" aria-label="Language / 语言">
+          <button type="button" role="menuitemradio" data-l="zh" lang="zh-Hans">简体中文 <i class="fa-solid fa-check" aria-hidden="true"></i></button>
+          <button type="button" role="menuitemradio" data-l="en" lang="en">English <i class="fa-solid fa-check" aria-hidden="true"></i></button>
+        </div>
+      </div>
 
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
+      </div>
     </header>
 
     <div class="menu-overlay" hidden></div>
@@ -148,8 +158,8 @@ def head(title_en, title_zh, body_class, moon, description=SITE_DESCRIPTION, pag
 
 # ---------- Home ----------
 #
-# The home page is one long scroll: the hero (moon + headline + three phones rising
-# from the bottom edge), the numbers, a run of feature sections built from the
+# The home page is one long scroll: the hero (moon + headline + a pile of falling
+# subscription icons), the numbers, a run of feature sections built from the
 # App Store screenshots (assets/shots/<en|zh>, exported from the store-shots project),
 # a grid of smaller features, privacy, real App Store reviews and a closing CTA.
 
@@ -198,14 +208,17 @@ def stars_html():
 
 
 # ----- Hero -----
+#
+# The first screen: headline over the night sky while the icons of real subscription
+# services rain down and pile up along the bottom (rain.js, Matter.js physics).
+# Click to drop another; scroll away and the pile falls out of sight.
+# Icons: tools/fetch_rain_icons.py -> assets/rain/*.webp + data/rain-icons.json.
+
+RAIN_ICONS = _json.dumps(_json.loads((OUT / "data" / "rain-icons.json").read_text(encoding="utf-8")),
+                         separators=(",", ":"))
 
 def hero():
     count = RATINGS["count"]
-    devices = "\n".join([
-        "        " + shot("cards", "Upcoming charges as stacked cards", "即将扣费卡片叠放", "phone side left"),
-        "        " + shot("dashboard", "EON overview: this month’s total and what’s due next", "EON 总览：本月总额和即将扣费", "phone center"),
-        "        " + shot("grid", "Subscriptions in a colourful grid", "订阅卡片网格", "phone side right"),
-    ])
     return f"""
     <div class="hero-screen">
     <main class="hero">
@@ -218,12 +231,12 @@ def hero():
 
       <h1 class="headline anim">
         <span class="en">
-          <span class="line" style="--ld: 0.12s">Every Subscription</span>
-          <span class="line" style="--ld: 0.3s">In Its Phase</span>
+          <span class="line" style="--ld: 0.12s">Every subscription,</span>
+          <span class="line" style="--ld: 0.3s">in its <em>phase</em>.</span>
         </span>
         <span class="zh">
-          <span class="line dot-cjk" style="--ld: 0.12s">每一笔订阅</span>
-          <span class="line dot-cjk" style="--ld: 0.3s">都有它的月相</span>
+          <span class="line" style="--ld: 0.12s">每一笔订阅，</span>
+          <span class="line" style="--ld: 0.3s">都有它的<em>月相</em>。</span>
         </span>
       </h1>
 
@@ -239,9 +252,7 @@ def hero():
     </main>
     </div>
 
-    <div class="hero-devices" aria-label="{escape("EON on iPhone")}">
-{devices}
-    </div>
+    <div class="rain" aria-hidden="true" data-icons="{escape(RAIN_ICONS)}"></div>
 """
 
 
@@ -560,9 +571,10 @@ def home():
             + "\n    </div>\n" + doc_footer())
     page = (head("EON — Every Subscription, In Its Phase", "EON：订阅管理 —— 每一笔订阅，都有它的月相",
                  "home", "hero")
-            + header("home") + body + FOOT_SCRIPT)
-    # Lift the hero moon a little so the phones rising from the bottom don't sit on it.
-    return page.replace('data-moon="hero"', 'data-moon="hero" data-moon-y="0.43"', 1)
+            + header("home") + body
+            + '\n  <script src="vendor/matter-0.20.0.min.js"></script>\n  <script src="rain.js"></script>'
+            + FOOT_SCRIPT)
+    return page
 
 
 # ---------- Doc pages (content copied from eon-site) ----------

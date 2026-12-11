@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet" />
+  <link rel="preload" href="fonts/Fraunces-Display.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/Fraunces-Display-Italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -30,7 +31,7 @@
 <body class="home">
   <!-- Night sky + a moon that slowly walks through its phases (drawn in main.js). -->
   <div class="bg" aria-hidden="true">
-    <canvas class="sky" data-moon="hero" data-moon-y="0.43"></canvas>
+    <canvas class="sky" data-moon="hero"></canvas>
     <div class="bg-grain"></div>
   </div>
 
@@ -48,16 +49,25 @@
         <a class="nav-link" href="contact.html"><span class="en">Contact</span><span class="zh">联系</span></a>
       </nav>
 
-      <div class="lang" role="group" aria-label="Language / 语言">
-        <button type="button" data-l="zh" lang="zh-Hans">中</button>
-        <button type="button" data-l="en" lang="en">EN</button>
-      </div>
-
+      <div class="header-end">
       <a class="sign-in" href="https://apps.apple.com/app/id6771706897" data-href-en="https://apps.apple.com/app/id6771706897" data-href-zh="https://apps.apple.com/cn/app/id6771706897" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> <span class="en">Download</span><span class="zh">下载</span></a>
+
+      <div class="lang">
+        <button class="lang-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Language / 语言">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span class="lang-current"><span class="en">EN</span><span class="zh">中</span></span>
+          <i class="fa-solid fa-chevron-down lang-chevron" aria-hidden="true"></i>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="menu" aria-label="Language / 语言">
+          <button type="button" role="menuitemradio" data-l="zh" lang="zh-Hans">简体中文 <i class="fa-solid fa-check" aria-hidden="true"></i></button>
+          <button type="button" role="menuitemradio" data-l="en" lang="en">English <i class="fa-solid fa-check" aria-hidden="true"></i></button>
+        </div>
+      </div>
 
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
+      </div>
     </header>
 
     <div class="menu-overlay" hidden></div>
@@ -81,12 +91,12 @@
 
       <h1 class="headline anim">
         <span class="en">
-          <span class="line" style="--ld: 0.12s">Every Subscription</span>
-          <span class="line" style="--ld: 0.3s">In Its Phase</span>
+          <span class="line" style="--ld: 0.12s">Every subscription,</span>
+          <span class="line" style="--ld: 0.3s">in its <em>phase</em>.</span>
         </span>
         <span class="zh">
-          <span class="line dot-cjk" style="--ld: 0.12s">每一笔订阅</span>
-          <span class="line dot-cjk" style="--ld: 0.3s">都有它的月相</span>
+          <span class="line" style="--ld: 0.12s">每一笔订阅，</span>
+          <span class="line" style="--ld: 0.3s">都有它的<em>月相</em>。</span>
         </span>
       </h1>
 
@@ -101,11 +111,7 @@
     </main>
     </div>
 
-    <div class="hero-devices" aria-label="EON on iPhone">
-        <figure class="phone side left"><img class="en" src="assets/shots/en/cards.webp" alt="Upcoming charges as stacked cards" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/cards.webp" alt="即将扣费卡片叠放" loading="lazy" decoding="async" width="600" height="1304" /></figure>
-        <figure class="phone center"><img class="en" src="assets/shots/en/dashboard.webp" alt="EON overview: this month’s total and what’s due next" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/dashboard.webp" alt="EON 总览：本月总额和即将扣费" loading="lazy" decoding="async" width="600" height="1304" /></figure>
-        <figure class="phone side right"><img class="en" src="assets/shots/en/grid.webp" alt="Subscriptions in a colourful grid" loading="lazy" decoding="async" width="600" height="1304" /><img class="zh" src="assets/shots/zh/grid.webp" alt="订阅卡片网格" loading="lazy" decoding="async" width="600" height="1304" /></figure>
-    </div>
+    <div class="rain" aria-hidden="true" data-icons="[{&quot;key&quot;:&quot;netflix&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;spotify&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;youtube&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;chatgpt&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;claude&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;notion&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;disney&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;primevideo&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;hbomax&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;appletv&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;applemusic&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;figma&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;duolingo&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;dropbox&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;canva&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;googleone&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;gemini&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;perplexity&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;discord&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;twitch&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;xbox&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;playstation&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;nintendo&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;strava&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;headspace&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;calm&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;onepassword&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;grammarly&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;crunchyroll&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;patreon&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;medium&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;linkedin&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;x&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;telegram&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;audible&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;todoist&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;icloud&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;adobe&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;microsoft&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;cursor&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;midjourney&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;setapp&quot;,&quot;pool&quot;:&quot;all&quot;},{&quot;key&quot;:&quot;bilibili&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;iqiyi&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;youku&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;netease&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;qqmusic&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;kugou&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;keep&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;baidupan&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;wps&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;doubao&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;kimi&quot;,&quot;pool&quot;:&quot;zh&quot;},{&quot;key&quot;:&quot;deepseek&quot;,&quot;pool&quot;:&quot;zh&quot;}]"></div>
 
     <div class="home-sections">
     <section class="stats reveal" aria-label="EON">
@@ -472,6 +478,8 @@
     </footer>
   </div>
 
+  <script src="vendor/matter-0.20.0.min.js"></script>
+  <script src="rain.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

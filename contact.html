@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet" />
+  <link rel="preload" href="fonts/Fraunces-Display.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/Fraunces-Display-Italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -48,16 +49,25 @@
         <a class="nav-link is-active" aria-current="page" href="contact.html"><span class="en">Contact</span><span class="zh">联系</span></a>
       </nav>
 
-      <div class="lang" role="group" aria-label="Language / 语言">
-        <button type="button" data-l="zh" lang="zh-Hans">中</button>
-        <button type="button" data-l="en" lang="en">EN</button>
-      </div>
-
+      <div class="header-end">
       <a class="sign-in" href="https://apps.apple.com/app/id6771706897" data-href-en="https://apps.apple.com/app/id6771706897" data-href-zh="https://apps.apple.com/cn/app/id6771706897" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> <span class="en">Download</span><span class="zh">下载</span></a>
+
+      <div class="lang">
+        <button class="lang-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Language / 语言">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span class="lang-current"><span class="en">EN</span><span class="zh">中</span></span>
+          <i class="fa-solid fa-chevron-down lang-chevron" aria-hidden="true"></i>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="menu" aria-label="Language / 语言">
+          <button type="button" role="menuitemradio" data-l="zh" lang="zh-Hans">简体中文 <i class="fa-solid fa-check" aria-hidden="true"></i></button>
+          <button type="button" role="menuitemradio" data-l="en" lang="en">English <i class="fa-solid fa-check" aria-hidden="true"></i></button>
+        </div>
+      </div>
 
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
+      </div>
     </header>
 
     <div class="menu-overlay" hidden></div>

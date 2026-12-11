@@ -1,0 +1,218 @@
+[
+ {
+  "key": "netflix",
+  "pool": "all"
+ },
+ {
+  "key": "spotify",
+  "pool": "all"
+ },
+ {
+  "key": "youtube",
+  "pool": "all"
+ },
+ {
+  "key": "chatgpt",
+  "pool": "all"
+ },
+ {
+  "key": "claude",
+  "pool": "all"
+ },
+ {
+  "key": "notion",
+  "pool": "all"
+ },
+ {
+  "key": "disney",
+  "pool": "all"
+ },
+ {
+  "key": "primevideo",
+  "pool": "all"
+ },
+ {
+  "key": "hbomax",
+  "pool": "all"
+ },
+ {
+  "key": "appletv",
+  "pool": "all"
+ },
+ {
+  "key": "applemusic",
+  "pool": "all"
+ },
+ {
+  "key": "figma",
+  "pool": "all"
+ },
+ {
+  "key": "duolingo",
+  "pool": "all"
+ },
+ {
+  "key": "dropbox",
+  "pool": "all"
+ },
+ {
+  "key": "canva",
+  "pool": "all"
+ },
+ {
+  "key": "googleone",
+  "pool": "all"
+ },
+ {
+  "key": "gemini",
+  "pool": "all"
+ },
+ {
+  "key": "perplexity",
+  "pool": "all"
+ },
+ {
+  "key": "discord",
+  "pool": "all"
+ },
+ {
+  "key": "twitch",
+  "pool": "all"
+ },
+ {
+  "key": "xbox",
+  "pool": "all"
+ },
+ {
+  "key": "playstation",
+  "pool": "all"
+ },
+ {
+  "key": "nintendo",
+  "pool": "all"
+ },
+ {
+  "key": "strava",
+  "pool": "all"
+ },
+ {
+  "key": "headspace",
+  "pool": "all"
+ },
+ {
+  "key": "calm",
+  "pool": "all"
+ },
+ {
+  "key": "onepassword",
+  "pool": "all"
+ },
+ {
+  "key": "grammarly",
+  "pool": "all"
+ },
+ {
+  "key": "crunchyroll",
+  "pool": "all"
+ },
+ {
+  "key": "patreon",
+  "pool": "all"
+ },
+ {
+  "key": "medium",
+  "pool": "all"
+ },
+ {
+  "key": "linkedin",
+  "pool": "all"
+ },
+ {
+  "key": "x",
+  "pool": "all"
+ },
+ {
+  "key": "telegram",
+  "pool": "all"
+ },
+ {
+  "key": "audible",
+  "pool": "all"
+ },
+ {
+  "key": "todoist",
+  "pool": "all"
+ },
+ {
+  "key": "icloud",
+  "pool": "all"
+ },
+ {
+  "key": "adobe",
+  "pool": "all"
+ },
+ {
+  "key": "microsoft",
+  "pool": "all"
+ },
+ {
+  "key": "cursor",
+  "pool": "all"
+ },
+ {
+  "key": "midjourney",
+  "pool": "all"
+ },
+ {
+  "key": "setapp",
+  "pool": "all"
+ },
+ {
+  "key": "bilibili",
+  "pool": "zh"
+ },
+ {
+  "key": "iqiyi",
+  "pool": "zh"
+ },
+ {
+  "key": "youku",
+  "pool": "zh"
+ },
+ {
+  "key": "netease",
+  "pool": "zh"
+ },
+ {
+  "key": "qqmusic",
+  "pool": "zh"
+ },
+ {
+  "key": "kugou",
+  "pool": "zh"
+ },
+ {
+  "key": "keep",
+  "pool": "zh"
+ },
+ {
+  "key": "baidupan",
+  "pool": "zh"
+ },
+ {
+  "key": "wps",
+  "pool": "zh"
+ },
+ {
+  "key": "doubao",
+  "pool": "zh"
+ },
+ {
+  "key": "kimi",
+  "pool": "zh"
+ },
+ {
+  "key": "deepseek",
+  "pool": "zh"
+ }
+]
