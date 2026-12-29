@@ -345,7 +345,7 @@ def features():
         ("Categories show your spending by month, quarter, year or all time. Lifetime totals add up what each subscription has cost you so far, with 48 currencies converted at daily rates.",
          "支出分类按月、季、年或全部看占比；累计支付算出每笔订阅至今一共花了多少。48 种货币按每日汇率换算成你的默认币种。"),
         [("categories", "Spending by category as a chart", "支出分类图表"),
-         ("lifetime", "Lifetime spending ranked by subscription", "累计支付排行")]))
+         ("dashboard", "EON overview with this month’s total, how much has been charged and what’s next", "EON 总览：本月总额、已扣进度和接下来的扣费")]))
     out.append(feature(
         "buyouts",
         ("One-time purchases", "买断"),
